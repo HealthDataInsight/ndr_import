@@ -44,7 +44,11 @@ module NdrImport
           next unless entry.file? && basename.match(@pattern)
 
           unzipped_filename = destination.join(basename)
-          zipfile.extract(entry, unzipped_filename)
+          if zipfile.respond_to?(:extract_v3)
+            zipfile.extract_v3(entry, destination_directory: destination)
+          else
+            zipfile.extract(entry, destination_directory: destination)
+          end
 
           unzipped_files(unzipped_filename, &block)
         end

@@ -24,8 +24,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'activesupport', '>= 7.1', '< 8.2'
   spec.add_dependency 'ndr_support', '>= 5.3.2', '< 6'
 
-  spec.add_dependency 'rubyzip', '~> 2.0'
-  spec.add_dependency 'roo', '~> 2.0'
+  spec.add_dependency 'roo', '>= 2.0', '< 4'
+  spec.add_dependency 'rubyzip', '>= 2.0', '< 4'
 
   spec.add_dependency 'avro', '~> 1.11.0'
   spec.add_dependency 'bio-vcf', '~> 0.9.5'
@@ -37,7 +37,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'pdf-reader', '~> 2.1'
   spec.add_dependency 'roo-xls'
   spec.add_dependency 'seven-zip', '~> 1.4'
-  spec.add_dependency 'spreadsheet', '1.2.6'
+  spec.add_dependency 'spreadsheet', '>= 1.2.6', '< 1.4'
 
   spec.required_ruby_version = '>= 3.3'
 
