@@ -1,4 +1,7 @@
 ## [Unreleased]
+* no unreleased changes
+
+## 11.6.0 / 2026-09-08
 ### Fixed
 * `NdrImport::File::SevenZip` was extracting files one directory level too deep
 * Support rubyzip 3

@@ -10,12 +10,12 @@ file safety:
     safe_revision: 2a382fbe720f914bd5471af320f50d7cb3908218
   ".github/workflows/lint.yml":
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: f16df8d5a79d77746e066fb75e20663743646ab5
+    reviewed_by: brian.shand
+    safe_revision: c9ec45b272249237603e31f8ad6571d7a32ec379
   ".github/workflows/test.yml":
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: f16df8d5a79d77746e066fb75e20663743646ab5
+    reviewed_by: brian.shand
+    safe_revision: c9ec45b272249237603e31f8ad6571d7a32ec379
   ".gitignore":
     comments: whole file re-reviewed
     reviewed_by: brian.shand
@@ -30,8 +30,8 @@ file safety:
     safe_revision: 6ec135a5dfde54992c6efb4f26c6da8041f3aefd
   CHANGELOG.md:
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: 5039f2191911dc4f80e02888074ed8b212da011b
+    reviewed_by: brian.shand
+    safe_revision: 6ed58893faf14fa4c20da2f17c9b2586f45d154f
   CODE_OF_CONDUCT.md:
     comments:
     reviewed_by: timgentry
@@ -246,8 +246,8 @@ file safety:
     safe_revision: 2104514689a1a1286195fff18144a8cecb93048b
   lib/ndr_import/file/seven_zip.rb:
     comments:
-    reviewed_by: josh.pencheon
-    safe_revision: f2feb0c430947839183d7223e60e7c29b2c0f846
+    reviewed_by: brian.shand
+    safe_revision: bec988ab78a0ac686d6c4d44a6a3d3ae655af36c
   lib/ndr_import/file/text.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -267,11 +267,11 @@ file safety:
   lib/ndr_import/file/xml.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 3185887fe496f43b379ee8cc4c23880264af71b1
+    safe_revision: 8020f7820cbaf8867f83bf6b9e4334a941b28e9a
   lib/ndr_import/file/zip.rb:
     comments:
-    reviewed_by: timgentry
-    safe_revision: c88000b32401b5ae9ef7f5878a9b630506ab5a94
+    reviewed_by: brian.shand
+    safe_revision: 6ed58893faf14fa4c20da2f17c9b2586f45d154f
   lib/ndr_import/fixed_width/table.rb:
     comments:
     reviewed_by: ollie.tulloch
@@ -300,11 +300,11 @@ file safety:
     comments: uses SafePath and Shellwords when accessing filesystem, or making system
       calls
     reviewed_by: brian.shand
-    safe_revision: e37a0d34ca44bf787ee07f00d0a66d5ad25fef84
+    safe_revision: 8020f7820cbaf8867f83bf6b9e4334a941b28e9a
   lib/ndr_import/helpers/file/zip.rb:
     comments:
-    reviewed_by: timgentry
-    safe_revision: 6c6f204fab2f4232d81cb76aa523c26b0c490ae7
+    reviewed_by: brian.shand
+    safe_revision: 6ed58893faf14fa4c20da2f17c9b2586f45d154f
   lib/ndr_import/mapper.rb:
     comments: Writes to a Tempfile, but cleans up. Ruby will respect TMP_DIR
     reviewed_by: ollietulloch
@@ -366,9 +366,9 @@ file safety:
     reviewed_by: ollietulloch
     safe_revision: 1a8c6b99f0988228f8192bfe8c7d461141c32834
   lib/ndr_import/version.rb:
-    comments: another check?
-    reviewed_by: ollietulloch
-    safe_revision: 5039f2191911dc4f80e02888074ed8b212da011b
+    comments:
+    reviewed_by: brian.shand
+    safe_revision: 4c27c9957ebc0f6bb4c9146dd4e8e594af50363a
   lib/ndr_import/xml/column_mapping.rb:
     comments:
     reviewed_by: brian.shand
@@ -391,8 +391,8 @@ file safety:
     safe_revision: a042c1926b757f1b0cdca080668b2612e80d4d2d
   ndr_import.gemspec:
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: 2a382fbe720f914bd5471af320f50d7cb3908218
+    reviewed_by: brian.shand
+    safe_revision: 6ed58893faf14fa4c20da2f17c9b2586f45d154f
   test/avro/table_test.rb:
     comments:
     reviewed_by: brian.shand
@@ -439,8 +439,8 @@ file safety:
     safe_revision: cf5e762a442088e87e295f80cc8478c285501c3a
   test/file/seven_zip_test.rb:
     comments:
-    reviewed_by: josh.pencheon
-    safe_revision: f2feb0c430947839183d7223e60e7c29b2c0f846
+    reviewed_by: brian.shand
+    safe_revision: bec988ab78a0ac686d6c4d44a6a3d3ae655af36c
   test/file/text_test.rb:
     comments:
     reviewed_by: timgentry
@@ -812,7 +812,7 @@ file safety:
   test/test_helper.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 396a450173aee6d5802c7e8f13183f5fda8d73ce
+    safe_revision: ecd0f48fcf97d286730c5ab76ee3d74631a8860a
   test/universal_importer_helper_test.rb:
     comments:
     reviewed_by: ollietulloch
