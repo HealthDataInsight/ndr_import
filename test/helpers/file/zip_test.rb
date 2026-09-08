@@ -37,16 +37,17 @@ class ZipTest < ActiveSupport::TestCase
     files = [
       @home.join('f1'),
       @home.join('f2'),
-      @home.join('f3')
+      @home.join('x/f3')
     ]
 
+    FileUtils.mkdir_p(@home.join('x'))
     files.each do |fname|
       File.open(fname, 'w') { |f| f.write "test #{fname}" }
     end
 
     ::Zip::File.open(zip_name, create: true) do |zipfile|
       files.each do |fname|
-        zipfile.add(File.basename(fname.to_s), fname.to_s)
+        zipfile.add(fname.to_s.sub("#{@home}/", ''), fname.to_s)
       end
     end
 
@@ -62,7 +63,8 @@ class ZipTest < ActiveSupport::TestCase
     @importer.send(:unzip_file, zip_name, dest)
 
     files.each do |fname|
-      assert File.exist?(dest.join(File.basename(fname)))
+      assert File.exist?(dest.join(File.basename(fname))),
+             "File #{fname} should be unzipped into the base directory #{dest}"
     end
 
     files.each do |fname|

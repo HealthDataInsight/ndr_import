@@ -27,9 +27,9 @@ module NdrImport
               basename = ::File.basename(entry.name)
               if entry.file? && basename.match(pattern)
                 if zipfile.respond_to?(:extract_v3)
-                  zipfile.extract_v3(entry, destination_directory: destination)
+                  zipfile.extract_v3(entry, basename, destination_directory: destination)
                 else
-                  zipfile.extract(entry, destination_directory: destination)
+                  zipfile.extract(entry, basename, destination_directory: destination)
                 end
               end
             end
