@@ -237,7 +237,10 @@ module NdrImport
 
     # returns the column names as we expect to receive them
     def column_names(column_mappings)
-      column_mappings.map { |c| (c['column'] || c['standard_mapping']).try(:downcase) }
+      column_mappings.map do |c|
+        name = c['column'] || c['standard_mapping']
+        name.to_s.downcase unless name.is_a?(Regexp)
+      end
     end
 
     # If specified in the mapping, stop transforming data at a given index (column)

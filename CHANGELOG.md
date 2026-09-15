@@ -1,5 +1,6 @@
 ## [Unreleased]
-* no unreleased changes
+### Added
+* Added the ability to define a virtual :filename column
 
 ## 11.6.0 / 2026-09-08
 ### Fixed
