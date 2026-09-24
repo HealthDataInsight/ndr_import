@@ -1,4 +1,7 @@
 ## [Unreleased]
+* no unreleased changes
+
+## 11.7.0 / 2026-09-24
 ### Added
 * Added the ability to define a virtual :filename column
 

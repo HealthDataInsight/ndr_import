@@ -31,7 +31,7 @@ file safety:
   CHANGELOG.md:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 6ed58893faf14fa4c20da2f17c9b2586f45d154f
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   CODE_OF_CONDUCT.md:
     comments:
     reviewed_by: timgentry
@@ -140,6 +140,10 @@ file safety:
     comments:
     reviewed_by: ollietulloch
     safe_revision: 1a8c6b99f0988228f8192bfe8c7d461141c32834
+  docs/virtual-columns.md:
+    comments:
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   docs/xml-file-metadata.md:
     comments:
     reviewed_by: ollietulloch
@@ -150,8 +154,8 @@ file safety:
     safe_revision: 77afde5dd2a00dfc0a7fd40004050fdbf0f7a553
   docs/yaml-mapping-user-guide.md:
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: 1a8c6b99f0988228f8192bfe8c7d461141c32834
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   docs/zipped-field-mapping.md:
     comments:
     reviewed_by: ollietulloch
@@ -271,7 +275,7 @@ file safety:
   lib/ndr_import/file/zip.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 6ed58893faf14fa4c20da2f17c9b2586f45d154f
+    safe_revision: 910c10c712f4ad04fb30d1cac221f63cb161aeba
   lib/ndr_import/fixed_width/table.rb:
     comments:
     reviewed_by: ollie.tulloch
@@ -304,7 +308,7 @@ file safety:
   lib/ndr_import/helpers/file/zip.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 6ed58893faf14fa4c20da2f17c9b2586f45d154f
+    safe_revision: 910c10c712f4ad04fb30d1cac221f63cb161aeba
   lib/ndr_import/mapper.rb:
     comments: Writes to a Tempfile, but cleans up. Ruby will respect TMP_DIR
     reviewed_by: ollietulloch
@@ -351,12 +355,12 @@ file safety:
     safe_revision: 3c7f827d17aacbf7b811eea67e27553f3b039070
   lib/ndr_import/table.rb:
     comments: uses File.basename
-    reviewed_by: ollietulloch
-    safe_revision: 46069d392ab998fd66b37a8282f250e024fc42fc
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   lib/ndr_import/universal_importer_helper.rb:
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: 46069d392ab998fd66b37a8282f250e024fc42fc
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   lib/ndr_import/unmapped_data_error.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -368,7 +372,7 @@ file safety:
   lib/ndr_import/version.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 4c27c9957ebc0f6bb4c9146dd4e8e594af50363a
+    safe_revision: 3f98f996aae2ac5617b6dc8443695ee98ae30060
   lib/ndr_import/xml/column_mapping.rb:
     comments:
     reviewed_by: brian.shand
@@ -492,7 +496,7 @@ file safety:
   test/helpers/file/zip_test.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 6fd034c160d5edcbf6466ae442c5c7bf08eb0529
+    safe_revision: 910c10c712f4ad04fb30d1cac221f63cb161aeba
   test/mapper_test.rb:
     comments: exposes Mapper internals to test them
     reviewed_by: brian.shand
@@ -815,8 +819,8 @@ file safety:
     safe_revision: ecd0f48fcf97d286730c5ab76ee3d74631a8860a
   test/universal_importer_helper_test.rb:
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: 46069d392ab998fd66b37a8282f250e024fc42fc
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   test/vcf/table_test.rb:
     comments:
     reviewed_by: ollietulloch
