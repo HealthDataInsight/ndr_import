@@ -1,5 +1,6 @@
 ## [Unreleased]
-* no unreleased changes
+### Changed
+* Removed deprecated `CSVLibrary`
 
 ## 11.7.0 / 2026-09-24
 ### Added

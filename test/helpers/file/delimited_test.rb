@@ -55,7 +55,7 @@ class DelimitedTest < ActiveSupport::TestCase
   end
 
   test 'should report addition details upon failure to slurp csv' do
-    exception = assert_raises(CSVLibrary::MalformedCSVError) do
+    exception = assert_raises(CSV::MalformedCSVError) do
       @importer.read_delimited_file(@permanent_test_files.join('broken.csv'), nil)
     end
 
@@ -66,7 +66,7 @@ class DelimitedTest < ActiveSupport::TestCase
 
   test 'should be able to use liberal parsing to overcome minor CSV errors' do
     file_path = @permanent_test_files.join('malformed.csv')
-    assert_raises(CSVLibrary::MalformedCSVError) do
+    assert_raises(CSV::MalformedCSVError) do
       @importer.read_delimited_file(file_path, nil)
     end
 
@@ -79,7 +79,7 @@ class DelimitedTest < ActiveSupport::TestCase
 
   test 'should report addition details upon failure to read csv line-by-line' do
     rows_yielded = []
-    exception    = assert_raises(CSVLibrary::MalformedCSVError) do
+    exception    = assert_raises(CSV::MalformedCSVError) do
       @importer.delimited_rows(@permanent_test_files.join('broken.csv')) do |row|
         rows_yielded << row
       end

@@ -1,6 +1,6 @@
 require 'active_support/core_ext/hash'
 require 'ndr_support/safe_file'
-require 'ndr_import/csv_library'
+require 'ndr_import/csv_cell'
 require_relative 'registry'
 
 module NdrImport

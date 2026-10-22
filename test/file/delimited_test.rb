@@ -136,7 +136,7 @@ module NdrImport
 
       test 'should fail to read malformed delimited txt without liberal_parsing' do
         rows_yielded = []
-        exception    = assert_raises(CSVLibrary::MalformedCSVError) do
+        exception    = assert_raises(CSV::MalformedCSVError) do
           file_path = @permanent_test_files.join('malformed.csv')
           handler = NdrImport::File::Delimited.new(file_path, 'csv')
 
@@ -174,7 +174,7 @@ module NdrImport
       end
 
       test 'should report addition details upon failure to slurp csv' do
-        exception = assert_raises(CSVLibrary::MalformedCSVError) do
+        exception = assert_raises(CSV::MalformedCSVError) do
           file_path = @permanent_test_files.join('broken.csv')
           handler = NdrImport::File::Delimited.new(file_path, 'csv', 'col_sep' => nil)
 
@@ -192,7 +192,7 @@ module NdrImport
 
       test 'should report addition details upon failure to read csv line-by-line' do
         rows_yielded = []
-        exception    = assert_raises(CSVLibrary::MalformedCSVError) do
+        exception    = assert_raises(CSV::MalformedCSVError) do
           file_path = @permanent_test_files.join('broken.csv')
           handler = NdrImport::File::Delimited.new(file_path, 'csv')
 

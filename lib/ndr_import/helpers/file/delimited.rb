@@ -1,5 +1,5 @@
 require 'ndr_support/safe_file'
-require 'ndr_import/csv_library'
+require 'ndr_import/csv_cell'
 
 module NdrImport
   module Helpers
@@ -81,7 +81,7 @@ module NdrImport
             next if e.message =~ /invalid multibyte character/ # This encoding didn't work
 
             raise(e)
-          rescue CSVLibrary::MalformedCSVError => e
+          rescue CSV::MalformedCSVError => e
             next if e.message =~ /Invalid byte sequence/ # This encoding didn't work
 
             raise malformed_csv_error(e, col_sep, row_num + 1, safe_path)
