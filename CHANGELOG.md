@@ -1,6 +1,8 @@
 ## [Unreleased]
+
 ### Changed
 * Removed deprecated `CSVLibrary`
+* Minimum `rubyzip` version is now 2.4
 
 ## 11.7.0 / 2026-09-24
 ### Added
