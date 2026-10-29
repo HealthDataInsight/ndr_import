@@ -19,8 +19,6 @@ jobs:
           - '3.4'
           - '4.0'
         gemfile:
-          - gemfiles/Gemfile.rails71
-          - gemfiles/Gemfile.rails72
           - gemfiles/Gemfile.rails80
           - gemfiles/Gemfile.rails81
         exclude:

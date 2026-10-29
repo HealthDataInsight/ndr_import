@@ -2,6 +2,9 @@ lib = File.expand_path('lib', __dir__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 require 'ndr_import/version'
 
+# We list development dependencies for all Rails versions here.
+# Rails version-specific dependencies can go in the relevant Gemfile.
+# rubocop:disable-next Gemspec/DevelopmentDependencies
 Gem::Specification.new do |spec|
   spec.name          = 'ndr_import'
   spec.version       = NdrImport::VERSION
@@ -21,13 +24,13 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'activemodel'
-  spec.add_dependency 'activesupport', '>= 7.1', '< 8.2'
+  spec.add_dependency 'activesupport', '>= 8.0', '< 8.2'
   spec.add_dependency 'ndr_support', '>= 5.3.2', '< 6'
 
   spec.add_dependency 'roo', '>= 2.0', '< 4'
   spec.add_dependency 'rubyzip', '>= 2.4', '< 4'
 
-  spec.add_dependency 'avro', '~> 1.11.0'
+  spec.add_dependency 'avro', '>= 1.11.0', '< 1.13'
   spec.add_dependency 'bio-vcf', '~> 0.9.5'
   spec.add_dependency 'csv'
   spec.add_dependency 'docx', '~> 0.3'
@@ -42,13 +45,13 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = '>= 3.3'
 
   spec.add_development_dependency 'bundler'
-  spec.add_development_dependency 'rake', '>= 12.3.3'
-  spec.add_development_dependency 'minitest'
-  spec.add_development_dependency 'mocha'
-  spec.add_development_dependency 'ndr_dev_support', '>= 3.1.3'
   spec.add_development_dependency 'guard'
   spec.add_development_dependency 'guard-rubocop'
   spec.add_development_dependency 'guard-test'
-  spec.add_development_dependency 'terminal-notifier-guard' if RUBY_PLATFORM =~ /darwin/
+  spec.add_development_dependency 'minitest'
+  spec.add_development_dependency 'mocha'
+  spec.add_development_dependency 'ndr_dev_support', '>= 3.1.3'
+  spec.add_development_dependency 'rake', '>= 12.3.3'
   spec.add_development_dependency 'simplecov'
+  spec.add_development_dependency 'terminal-notifier-guard' if RUBY_PLATFORM =~ /darwin/
 end

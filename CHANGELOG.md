@@ -4,6 +4,9 @@
 * Removed deprecated `CSVLibrary`
 * Minimum `rubyzip` version is now 2.4
 
+### Fixed
+* Drop support for Rails 7.1, 7.2
+
 ## 11.7.0 / 2026-09-24
 ### Added
 * Added the ability to define a virtual :filename column
