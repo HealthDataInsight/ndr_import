@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Added
+* Support Gzip/gz
+
 ### Changed
 * Removed deprecated `CSVLibrary`
 * Minimum `rubyzip` version is now 2.4
