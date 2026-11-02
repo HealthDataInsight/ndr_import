@@ -9,6 +9,8 @@
 
 ### Fixed
 * Drop support for Rails 7.1, 7.2
+* Fix bug in VCF metadata
+* Fix bug where table columns are mutated by a regexp column
 
 ## 11.7.0 / 2026-09-24
 ### Added
