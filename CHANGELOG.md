@@ -1,5 +1,7 @@
 ## [Unreleased]
+* no unreleased changes
 
+## 11.8.0 / 2026-11-03
 ### Added
 * Support Gzip/gz
 
