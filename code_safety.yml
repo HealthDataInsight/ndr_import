@@ -10,12 +10,12 @@ file safety:
     safe_revision: 2a382fbe720f914bd5471af320f50d7cb3908218
   ".github/workflows/lint.yml":
     comments:
-    reviewed_by: brian.shand
-    safe_revision: c9ec45b272249237603e31f8ad6571d7a32ec379
+    reviewed_by: ollietulloch
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   ".github/workflows/test.yml":
     comments:
     reviewed_by: ollietulloch
-    safe_revision: b43df8f02d64b2ab33cb1569ab3569b0db8aa44f
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   ".gitignore":
     comments: whole file re-reviewed
     reviewed_by: brian.shand
@@ -30,8 +30,8 @@ file safety:
     safe_revision: b43df8f02d64b2ab33cb1569ab3569b0db8aa44f
   CHANGELOG.md:
     comments:
-    reviewed_by: ollitulloch
-    safe_revision: bf3a54d675fc099e9d8b271d07a4d6afedba4141
+    reviewed_by: ollietulloch
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   CODE_OF_CONDUCT.md:
     comments:
     reviewed_by: timgentry
@@ -368,7 +368,7 @@ file safety:
   lib/ndr_import/version.rb:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: bf3a54d675fc099e9d8b271d07a4d6afedba4141
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   lib/ndr_import/xml/column_mapping.rb:
     comments:
     reviewed_by: brian.shand
