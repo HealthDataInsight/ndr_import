@@ -63,6 +63,57 @@ module NdrImport
           handler.files.to_a
         end
       end
+
+      # path_traversal.7z holds a single entry named "../../unsafe.txt"
+      test 'should not write 7zip entries outside the unzip_path' do
+        unzip_path = @home.join('unzip')
+        unsafe_file = @home.join('unsafe.txt')
+        file_path = @permanent_test_files.join('path_traversal.7z')
+
+        handler = NdrImport::File::SevenZip.new(file_path, nil, 'unzip_path' => unzip_path)
+        assert_raises(SecurityError) { handler.files.to_a }
+
+        refute ::File.exist?(unsafe_file.to_s), "7zip entry escaped unzip_path to #{unsafe_file}"
+      end
+
+      # sibling_traversal.7z holds a single entry named "../120000000evil/unsafe.txt", which
+      # SafePath's prefix match accepts when extracting at 12:00:00.000 (into unzip/120000000)
+      test 'should not write 7zip entries into a sibling of the extraction folder' do
+        unzip_path = @home.join('unzip')
+        unsafe_file = unzip_path.join('120000000evil/unsafe.txt')
+        file_path = @permanent_test_files.join('sibling_traversal.7z')
+
+        travel_to Time.current.change(hour: 12, min: 0, sec: 0, usec: 0) do
+          handler = NdrImport::File::SevenZip.new(file_path, nil, 'unzip_path' => unzip_path)
+          assert_raises(SecurityError) { handler.files.to_a }
+        end
+
+        refute ::File.exist?(unsafe_file.to_s), "7zip entry escaped the extraction folder to #{unsafe_file}"
+      end
+
+      test 'should not write 7zip entries with absolute paths' do
+        unsafe_file = @home.join('unsafe_absolute.txt')
+        file_path = @home.join('absolute.7z')
+        ::File.open(file_path.to_s, 'wb') do |file|
+          SevenZipRuby::Writer.open(file) do |szw|
+            # add_data refuses absolute names, but the 7z format (and a hostile archive) doesn't
+            szw.send(:add_item, SevenZipRuby::UpdateInfo.buffer(unsafe_file.to_s, "unsafe\n", {}))
+          end
+        end
+
+        handler = NdrImport::File::SevenZip.new(file_path, nil, 'unzip_path' => @home.join('unzip'))
+        assert_raises(SecurityError) { handler.files.to_a }
+
+        refute ::File.exist?(unsafe_file.to_s), "7zip entry escaped unzip_path to #{unsafe_file}"
+      end
+
+      test 'should reject a read-only unzip_path' do
+        file_path = @permanent_test_files.join('normal.7z')
+
+        assert_raises SecurityError do
+          NdrImport::File::SevenZip.new(file_path, nil, 'unzip_path' => SafePath.new('test_space_r'))
+        end
+      end
     end
   end
 end

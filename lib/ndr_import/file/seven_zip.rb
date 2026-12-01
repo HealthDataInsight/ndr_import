@@ -40,8 +40,11 @@ module NdrImport
       # Unzip the 7zip file entry and enumerate over it
       def unzip_entries(zipfile, destination, &block)
         SevenZipRuby::Reader.open(zipfile, password: @password) do |szr|
-          szr.entries.each do |entry|
-            # SECURE: TPG 2018-11-21: The path is stripped from the zipfile entry when extracted
+          # seven-zip writes each entry at its archive path, so check them all before extracting any
+          jail = extraction_jail(destination)
+          szr.entries.each { |entry| verify_entry_path!(jail, destination, entry) }
+
+          szr.entries.each do |entry| # rubocop:disable Style/CombinableLoops
             basename = ::File.basename(entry.path)
             next unless entry.file? && basename.match(@pattern)
 
@@ -60,8 +63,27 @@ module NdrImport
         end
       end
 
+      # A SafePath whose root is the extraction folder, not the whole path space
+      def extraction_jail(destination)
+        space_root = SafePath.new(destination.path_space).to_s
+        SafePath.new(destination.path_space,
+                     Pathname(destination.to_s).relative_path_from(space_root).to_s)
+      end
+
+      # Raises SecurityError if the entry would be extracted outside destination
+      def verify_entry_path!(jail, destination, entry)
+        path = ::File.expand_path(entry.path, destination)
+        jail.path = path
+
+        # Stopgap: SafePath#verify is a bare prefix match, so also block sibling folders like
+        # "<destination>evil/". Remove once https://github.com/NHSDigital/ndr_support/issues/78 is fixed.
+        return if path.start_with?(destination.to_s + ::File::SEPARATOR)
+
+        raise SecurityError, "7zip entry #{entry.path.inspect} would be extracted outside #{destination}"
+      end
+
       def validate_unzip_path_is_safe!
-        SafeFile.safepath_to_string(@unzip_path)
+        SafeFile.verify(@unzip_path, 'w')
       end
     end
 
