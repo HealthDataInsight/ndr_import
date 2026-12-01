@@ -27,6 +27,13 @@ module NdrImport
         end
       end
 
+      test 'should reject a read-only unzip_path' do
+        assert_raises SecurityError do
+          NdrImport::File::Zip.new(@home.join('imaginary.zip'), nil,
+                                   'unzip_path' => SafePath.new('test_space_r'))
+        end
+      end
+
       test 'should read table correctly' do
         options = { 'unzip_path' => @home }
         file_path = @permanent_test_files.join('normal.csv.zip')

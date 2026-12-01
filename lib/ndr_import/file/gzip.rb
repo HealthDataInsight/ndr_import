@@ -57,7 +57,7 @@ module NdrImport
       end
 
       def validate_unzip_path_is_safe!
-        SafeFile.safepath_to_string(@unzip_path)
+        SafeFile.verify(@unzip_path, 'w')
       end
     end
 

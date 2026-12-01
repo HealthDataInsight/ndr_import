@@ -30,6 +30,13 @@ module NdrImport
         end
       end
 
+      test 'should reject a read-only unzip_path' do
+        assert_raises SecurityError do
+          NdrImport::File::Gzip.new(@home.join('imaginary.csv.gz'), nil,
+                                    'unzip_path' => SafePath.new('test_space_r'))
+        end
+      end
+
       test 'should read table correctly' do
         file_path = write_gzip_file("a,b\n1,2\n")
 
