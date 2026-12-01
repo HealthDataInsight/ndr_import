@@ -1,5 +1,7 @@
 ## [Unreleased]
-* no unreleased changes
+### Fixed
+* Security: refuse 7z archives with entries that would be extracted outside the unzip_path
+* Security: zip, gzip and 7z handlers require write permission on the unzip_path SafePath
 
 ## 11.8.0 / 2026-11-03
 ### Added
