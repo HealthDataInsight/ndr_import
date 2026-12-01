@@ -10,15 +10,11 @@ require 'yaml'
 
 require 'minitest/autorun'
 
-ActiveSupport.test_order = :random if ActiveSupport.respond_to?(:test_order=)
+ActiveSupport.test_order = :random
 
 # The default changes to UTC in Rails 4.
 # TODO: ndr_support should cope...
-if ActiveRecord.respond_to?(:default_timezone=)
-  ActiveRecord.default_timezone = :local
-else
-  ActiveRecord::Base.default_timezone = :local # Rails <= 6.1
-end
+ActiveRecord.default_timezone = :local
 
 SafePath.configure! File.dirname(__FILE__) + '/resources/filesystem_paths.yml'
 NdrImport::StandardMappings.mappings = YAML.load_file(

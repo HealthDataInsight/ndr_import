@@ -42,6 +42,20 @@ module NdrImport
         end
         assert_equal 'Zip#tables should never be called', exception.message
       end
+
+      # Extractions in the same millisecond used to share a folder, so the second failed with
+      # Zip::DestinationExistsError
+      test 'should extract the same file twice into separate folders' do
+        file_path = @permanent_test_files.join('normal.csv.zip')
+        handler   = NdrImport::File::Zip.new(file_path, nil, 'unzip_path' => @home)
+
+        first  = handler.files.to_a
+        second = handler.files.to_a
+
+        assert_equal 1, first.length
+        assert_equal 1, second.length
+        refute_equal ::File.dirname(first.first), ::File.dirname(second.first)
+      end
     end
   end
 end

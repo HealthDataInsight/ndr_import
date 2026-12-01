@@ -590,7 +590,7 @@ class TableTest < ActiveSupport::TestCase
     assert_equal expected_output, table.transform(lines).to_a
   end
 
-  test 'should report header errors is regexp column names do not match' do
+  test 'should report header errors if regexp column names do not match' do
     lines = [
       %w[A1234Z STRING_HEADING ABC123],
       %w[NUMERIC_ONLY STRING_VALUE ALPHA_NUMERIC]
@@ -605,6 +605,45 @@ class TableTest < ActiveSupport::TestCase
 
     exception = assert_raises(RuntimeError) { table.transform(lines).to_a }
     assert_equal 'Header is not valid! unexpected: ["a1234z"]', exception.message
+  end
+
+  test 'should match regexp column names afresh for each transform' do
+    table = NdrImport::Table.new(header_lines: 1, footer_lines: 0, klass: 'SomeTestKlass',
+                                 columns: regexp_column_names)
+
+    first  = table.transform([%w[1234 STRING_HEADING ABC123], %w[A B C]].each).to_a
+    second = table.transform([%w[5678 STRING_HEADING XYZ999], %w[D E F]].each).to_a
+
+    assert_equal({ '1234' => 'A', 'string_heading' => 'B', 'abc123' => 'C' }, first.first[1][:rawtext])
+    assert_equal({ '5678' => 'D', 'string_heading' => 'E', 'xyz999' => 'F' }, second.first[1][:rawtext])
+  end
+
+  test 'should still reject a non-matching regexp header after a matching one' do
+    table = NdrImport::Table.new(header_lines: 1, footer_lines: 0, klass: 'SomeTestKlass',
+                                 columns: regexp_column_names)
+    table.transform([%w[1234 STRING_HEADING ABC123], %w[A B C]].each).to_a
+
+    exception = assert_raises(RuntimeError) do
+      table.transform([%w[A1234Z STRING_HEADING ABC123], %w[A B C]].each).to_a
+    end
+    assert_equal 'Header is not valid! unexpected: ["a1234z"]', exception.message
+  end
+
+  test 'should keep regexp column names when serialised after a transform' do
+    table = NdrImport::Table.new(header_lines: 1, footer_lines: 0, klass: 'SomeTestKlass',
+                                 columns: regexp_column_names)
+    table.transform([%w[1234 STRING_HEADING ABC123], %w[A B C]].each).to_a
+
+    assert_equal regexp_column_names, load_esourcemapping_yaml(table.to_yaml).columns
+  end
+
+  test 'should not change the column mappings it was given' do
+    columns = regexp_column_names
+    table   = NdrImport::Table.new(header_lines: 1, footer_lines: 0, klass: 'SomeTestKlass',
+                                   columns: columns)
+    table.transform([%w[1234 STRING_HEADING ABC123], %w[A B C]].each).to_a
+
+    assert_equal regexp_column_names, columns
   end
 
   private

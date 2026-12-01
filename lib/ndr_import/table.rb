@@ -50,6 +50,7 @@ module NdrImport
       @row_index = 0
       @header_valid = false
       @header_best_guess = nil
+      reset_regexp_columns
       @notifier.try(:started)
 
       last_col = last_column_to_transform
@@ -80,13 +81,19 @@ module NdrImport
       @notifier.try(:processed, @row_index)
     end
 
-    # Update 'column' values expressed as a regular expression
+    # Update 'column' values expressed as a regular expression to the header they match in this
+    # file. The patterns themselves are kept (see regexp_column_patterns), so the next file is
+    # matched afresh.
     def mutate_regexp_columns(line)
-      @columns.each_with_index do |column, index|
-        next unless column['column'].is_a? Regexp
+      return if regexp_column_patterns.empty?
 
-        column['column'] = line[index] if line[index].match? column['column']
+      @columns = @columns.each_with_index.map do |column, index|
+        pattern = regexp_column_patterns[index]
+        next column unless pattern && line[index].to_s.match?(pattern)
+
+        column.merge('column' => line[index])
       end
+      @masked_mappings = nil
     end
 
     # This method transforms an incoming line of data by applying each of the klass masked
@@ -120,10 +127,39 @@ module NdrImport
         value = send(option)
         coder[option] = value if value
       end
-      coder['columns'] = @columns
+      coder['columns'] = columns_with_regexp_patterns
     end
 
     private
+
+    # The 'column' values given as regular expressions, by column index, captured before any
+    # are replaced with a matched header. Memoised lazily rather than in initialize, so it also
+    # works for tables loaded from YAML, which don't call initialize.
+    def regexp_column_patterns
+      @regexp_column_patterns ||=
+        Array(@columns).each_with_index.with_object({}) do |(column, index), patterns|
+          patterns[index] = column['column'] if column && column['column'].is_a?(Regexp)
+        end
+    end
+
+    # Puts the original regular expressions back, so a new file is matched against them
+    def reset_regexp_columns
+      return if regexp_column_patterns.empty?
+
+      @columns         = columns_with_regexp_patterns
+      @masked_mappings = nil
+    end
+
+    # The columns, with any 'column' values given as regular expressions restored. Unchanged
+    # (including nil, for a table with no columns) when there are none.
+    def columns_with_regexp_patterns
+      return @columns if regexp_column_patterns.empty?
+
+      Array(@columns).each_with_index.map do |column, index|
+        pattern = regexp_column_patterns[index]
+        pattern ? column.merge('column' => pattern) : column
+      end
+    end
 
     # This method uses a buffer to not yield the last <buffer_size> iterations of an enumerable.
     # We use it to skip footer lines (without having to convert the enumerable to an array).
@@ -237,7 +273,10 @@ module NdrImport
 
     # returns the column names as we expect to receive them
     def column_names(column_mappings)
-      column_mappings.map { |c| (c['column'] || c['standard_mapping']).try(:downcase) }
+      column_mappings.map do |c|
+        name = c['column'] || c['standard_mapping']
+        name.to_s.downcase unless name.is_a?(Regexp)
+      end
     end
 
     # If specified in the mapping, stop transforming data at a given index (column)

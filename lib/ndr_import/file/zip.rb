@@ -1,3 +1,4 @@
+require 'securerandom'
 require 'zip'
 require 'ndr_support/safe_file'
 require_relative 'registry'
@@ -21,7 +22,7 @@ module NdrImport
 
         return enum_for(:files) unless block
 
-        destination = @unzip_path.join(Time.current.strftime('%H%M%S%L'))
+        destination = unique_destination
         FileUtils.mkdir_p(SafeFile.safepath_to_string(destination))
 
         ::Zip::File.open(SafeFile.safepath_to_string(@filename)) do |zipfile|
@@ -36,6 +37,12 @@ module NdrImport
 
       private
 
+      # A new folder to extract into. The time alone isn't unique: two extractions in the same
+      # millisecond (e.g. consecutive tests, or two imports) would share a folder and collide.
+      def unique_destination
+        @unzip_path.join("#{Time.current.strftime('%H%M%S%L')}_#{SecureRandom.hex(4)}")
+      end
+
       # Unzip the zip file entry and enumerate over it
       def unzip_entries(zipfile, destination, &block)
         zipfile.entries.each do |entry|
@@ -44,7 +51,11 @@ module NdrImport
           next unless entry.file? && basename.match(@pattern)
 
           unzipped_filename = destination.join(basename)
-          zipfile.extract(entry, unzipped_filename)
+          if zipfile.respond_to?(:extract_v3)
+            zipfile.extract_v3(entry, basename, destination_directory: destination)
+          else
+            zipfile.extract(entry, basename, destination_directory: destination)
+          end
 
           unzipped_files(unzipped_filename, &block)
         end

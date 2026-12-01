@@ -19,8 +19,6 @@ jobs:
           - '3.4'
           - '4.0'
         gemfile:
-          - gemfiles/Gemfile.rails71
-          - gemfiles/Gemfile.rails72
           - gemfiles/Gemfile.rails80
           - gemfiles/Gemfile.rails81
         exclude:
@@ -38,6 +36,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # actions/checkout@v6 see https://github.com/actions/checkout/releases/tag/v6
+    - name: Install libraries required for rugged gem
+      # Package libjitterentropy3-dev is only available on ubuntu-26.04
+      run: sudo apt install -y libjitterentropy3-dev || true
     - name: Set up Ruby
       uses: ruby/setup-ruby@0dafeac902942906541bc140009cdbf32665b601 # ruby/setup-ruby@v1 see https://github.com/ruby/setup-ruby/tree/v1
       with:
@@ -51,7 +52,7 @@ jobs:
   # thus remaining agnostic of the matrix.
   test_matrix:
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     name: Matrix
     needs: test
     steps:
@@ -65,7 +66,7 @@ jobs:
 #
 #    needs: test_matrix
 #
-#    runs-on: ubuntu-latest
+#    runs-on: ubuntu-slim
 #
 #    steps:
 #    - uses: 8398a7/action-slack@v3

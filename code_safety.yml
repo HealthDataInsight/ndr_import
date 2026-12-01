@@ -11,11 +11,11 @@ file safety:
   ".github/workflows/lint.yml":
     comments:
     reviewed_by: ollietulloch
-    safe_revision: f16df8d5a79d77746e066fb75e20663743646ab5
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   ".github/workflows/test.yml":
     comments:
     reviewed_by: ollietulloch
-    safe_revision: f16df8d5a79d77746e066fb75e20663743646ab5
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   ".gitignore":
     comments: whole file re-reviewed
     reviewed_by: brian.shand
@@ -26,12 +26,12 @@ file safety:
     safe_revision: df3c0be0e655f4fc95c86d4a57bda6eef1fb8955
   ".rubocop.yml":
     comments:
-    reviewed_by: brian.shand
-    safe_revision: 6ec135a5dfde54992c6efb4f26c6da8041f3aefd
+    reviewed_by: ollietulloch
+    safe_revision: b43df8f02d64b2ab33cb1569ab3569b0db8aa44f
   CHANGELOG.md:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: 5039f2191911dc4f80e02888074ed8b212da011b
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   CODE_OF_CONDUCT.md:
     comments:
     reviewed_by: timgentry
@@ -51,7 +51,7 @@ file safety:
   README.md:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: cf5e762a442088e87e295f80cc8478c285501c3a
+    safe_revision: '0748ad1b17f9ef68be8e5e50fbf1ead83594254f'
   Rakefile:
     comments:
     reviewed_by: josh.pencheon
@@ -75,7 +75,7 @@ file safety:
   docs/Gemfile.lock:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: 8c6fa28f97ec03dc3b686b5d7827dfd3dabeff4a
+    safe_revision: 4249a17ce5cb1ced0961ee77a7c23d60de4f3bc5
   docs/_config.yml:
     comments:
     reviewed_by: brian.shand
@@ -140,6 +140,10 @@ file safety:
     comments:
     reviewed_by: ollietulloch
     safe_revision: 1a8c6b99f0988228f8192bfe8c7d461141c32834
+  docs/virtual-columns.md:
+    comments:
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   docs/xml-file-metadata.md:
     comments:
     reviewed_by: ollietulloch
@@ -150,8 +154,8 @@ file safety:
     safe_revision: 77afde5dd2a00dfc0a7fd40004050fdbf0f7a553
   docs/yaml-mapping-user-guide.md:
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: 1a8c6b99f0988228f8192bfe8c7d461141c32834
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   docs/zipped-field-mapping.md:
     comments:
     reviewed_by: ollietulloch
@@ -168,14 +172,6 @@ file safety:
     comments:
     reviewed_by: josh.pencheon
     safe_revision: e1d967c10059e8c635452838c3f3dd2b969d9ae4
-  gemfiles/Gemfile.rails71:
-    comments:
-    reviewed_by: brian.shand
-    safe_revision: 396a450173aee6d5802c7e8f13183f5fda8d73ce
-  gemfiles/Gemfile.rails72:
-    comments:
-    reviewed_by: brian.shand
-    safe_revision: 6fd034c160d5edcbf6466ae442c5c7bf08eb0529
   gemfiles/Gemfile.rails80:
     comments:
     reviewed_by: brian.shand
@@ -186,8 +182,8 @@ file safety:
     safe_revision: 54d342f59c403df71aada77ee05aa69bb62df002
   lib/ndr_import.rb:
     comments:
-    reviewed_by: brian.shand
-    safe_revision: a042c1926b757f1b0cdca080668b2612e80d4d2d
+    reviewed_by: ollietulloch
+    safe_revision: ff0306793230af5cf44a14c2bc355b1ceaa856d0
   lib/ndr_import/acroform_reader.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -196,10 +192,10 @@ file safety:
     comments:
     reviewed_by: brian.shand
     safe_revision: 9adb6ff1f7ad6883a45548986e709e7bf5205150
-  lib/ndr_import/csv_library.rb:
+  lib/ndr_import/csv_cell.rb:
     comments:
-    reviewed_by: brian.shand
-    safe_revision: 6fd034c160d5edcbf6466ae442c5c7bf08eb0529
+    reviewed_by: ollietulloch
+    safe_revision: ff0306793230af5cf44a14c2bc355b1ceaa856d0
   lib/ndr_import/file/acro_form.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -207,19 +203,19 @@ file safety:
   lib/ndr_import/file/all.rb:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: cf5e762a442088e87e295f80cc8478c285501c3a
+    safe_revision: '0748ad1b17f9ef68be8e5e50fbf1ead83594254f'
   lib/ndr_import/file/avro.rb:
     comments:
     reviewed_by: brian.shand
     safe_revision: 1df501e1b0aa7b093337e421a724a4580c45d83d
   lib/ndr_import/file/base.rb:
     comments:
-    reviewed_by: brian.shand
-    safe_revision: 3185887fe496f43b379ee8cc4c23880264af71b1
+    reviewed_by: ollietulloch
+    safe_revision: ff0306793230af5cf44a14c2bc355b1ceaa856d0
   lib/ndr_import/file/delimited.rb:
     comments:
-    reviewed_by: josh.pencheon
-    safe_revision: 607c0668f1fffd70d181bc1a31c4f56eed5f6189
+    reviewed_by: ollietulloch
+    safe_revision: ff0306793230af5cf44a14c2bc355b1ceaa856d0
   lib/ndr_import/file/docx.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -228,6 +224,10 @@ file safety:
     comments:
     reviewed_by: brian.shand
     safe_revision: afd63ec406b7a244192f894fdaa871e1305a117e
+  lib/ndr_import/file/gzip.rb:
+    comments:
+    reviewed_by: ollietulloch
+    safe_revision: '0748ad1b17f9ef68be8e5e50fbf1ead83594254f'
   lib/ndr_import/file/json_lines.rb:
     comments:
     reviewed_by: brian.shand
@@ -246,8 +246,8 @@ file safety:
     safe_revision: 2104514689a1a1286195fff18144a8cecb93048b
   lib/ndr_import/file/seven_zip.rb:
     comments:
-    reviewed_by: josh.pencheon
-    safe_revision: f2feb0c430947839183d7223e60e7c29b2c0f846
+    reviewed_by: brian.shand
+    safe_revision: bec988ab78a0ac686d6c4d44a6a3d3ae655af36c
   lib/ndr_import/file/text.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -267,19 +267,19 @@ file safety:
   lib/ndr_import/file/xml.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 3185887fe496f43b379ee8cc4c23880264af71b1
+    safe_revision: 8020f7820cbaf8867f83bf6b9e4334a941b28e9a
   lib/ndr_import/file/zip.rb:
     comments:
-    reviewed_by: timgentry
-    safe_revision: c88000b32401b5ae9ef7f5878a9b630506ab5a94
+    reviewed_by: ollietulloch
+    safe_revision: '0748ad1b17f9ef68be8e5e50fbf1ead83594254f'
   lib/ndr_import/fixed_width/table.rb:
     comments:
     reviewed_by: ollie.tulloch
     safe_revision: dfc958d44b6c58355445fa395db08a62213ee709
   lib/ndr_import/helpers/file/delimited.rb:
     comments:
-    reviewed_by: brian.shand
-    safe_revision: 6740f09e6e9ef66b52345fde8c435d99eb35ac70
+    reviewed_by: ollietulloch
+    safe_revision: ff0306793230af5cf44a14c2bc355b1ceaa856d0
   lib/ndr_import/helpers/file/excel.rb:
     comments:
     reviewed_by: brian.shand
@@ -300,11 +300,11 @@ file safety:
     comments: uses SafePath and Shellwords when accessing filesystem, or making system
       calls
     reviewed_by: brian.shand
-    safe_revision: e37a0d34ca44bf787ee07f00d0a66d5ad25fef84
+    safe_revision: 8020f7820cbaf8867f83bf6b9e4334a941b28e9a
   lib/ndr_import/helpers/file/zip.rb:
     comments:
-    reviewed_by: timgentry
-    safe_revision: 6c6f204fab2f4232d81cb76aa523c26b0c490ae7
+    reviewed_by: brian.shand
+    safe_revision: 910c10c712f4ad04fb30d1cac221f63cb161aeba
   lib/ndr_import/mapper.rb:
     comments: Writes to a Tempfile, but cleans up. Ruby will respect TMP_DIR
     reviewed_by: ollietulloch
@@ -352,11 +352,11 @@ file safety:
   lib/ndr_import/table.rb:
     comments: uses File.basename
     reviewed_by: ollietulloch
-    safe_revision: 46069d392ab998fd66b37a8282f250e024fc42fc
+    safe_revision: 8eda45398121beba09c32f787f03b850f1def3bc
   lib/ndr_import/universal_importer_helper.rb:
     comments:
-    reviewed_by: ollietulloch
-    safe_revision: 46069d392ab998fd66b37a8282f250e024fc42fc
+    reviewed_by: brian.shand
+    safe_revision: 77297e68c88baa8103c736ea49a39c1e6a6f71b7
   lib/ndr_import/unmapped_data_error.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -364,11 +364,11 @@ file safety:
   lib/ndr_import/vcf/table.rb:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: 1a8c6b99f0988228f8192bfe8c7d461141c32834
+    safe_revision: 8eda45398121beba09c32f787f03b850f1def3bc
   lib/ndr_import/version.rb:
-    comments: another check?
+    comments:
     reviewed_by: ollietulloch
-    safe_revision: 5039f2191911dc4f80e02888074ed8b212da011b
+    safe_revision: 44b08aea2a94ee76bcfb44c8ded39c3bb3ead654
   lib/ndr_import/xml/column_mapping.rb:
     comments:
     reviewed_by: brian.shand
@@ -392,15 +392,11 @@ file safety:
   ndr_import.gemspec:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: 2a382fbe720f914bd5471af320f50d7cb3908218
+    safe_revision: b43df8f02d64b2ab33cb1569ab3569b0db8aa44f
   test/avro/table_test.rb:
     comments:
     reviewed_by: brian.shand
     safe_revision: 9adb6ff1f7ad6883a45548986e709e7bf5205150
-  test/csv_library_test.rb:
-    comments:
-    reviewed_by: brian.shand
-    safe_revision: 6fd034c160d5edcbf6466ae442c5c7bf08eb0529
   test/file/acro_form_test.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -415,8 +411,8 @@ file safety:
     safe_revision: a8451809db86e0e023b0d93826114a33ff896c4f
   test/file/delimited_test.rb:
     comments:
-    reviewed_by: josh.pencheon
-    safe_revision: 93ccee82fc2165d1ca2d9b03d146ae03e769ea96
+    reviewed_by: ollietulloch
+    safe_revision: ff0306793230af5cf44a14c2bc355b1ceaa856d0
   test/file/docx_test.rb:
     comments:
     reviewed_by: josh.pencheon
@@ -425,6 +421,10 @@ file safety:
     comments:
     reviewed_by: ollietulloch
     safe_revision: 85a080deaa93e4220ad1bf566f29cbdac9b31c0f
+  test/file/gzip_test.rb:
+    comments:
+    reviewed_by: ollietulloch
+    safe_revision: '0748ad1b17f9ef68be8e5e50fbf1ead83594254f'
   test/file/json_lines_test.rb:
     comments:
     reviewed_by: brian.shand
@@ -436,11 +436,11 @@ file safety:
   test/file/registry_test.rb:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: cf5e762a442088e87e295f80cc8478c285501c3a
+    safe_revision: '0748ad1b17f9ef68be8e5e50fbf1ead83594254f'
   test/file/seven_zip_test.rb:
     comments:
-    reviewed_by: josh.pencheon
-    safe_revision: f2feb0c430947839183d7223e60e7c29b2c0f846
+    reviewed_by: brian.shand
+    safe_revision: bec988ab78a0ac686d6c4d44a6a3d3ae655af36c
   test/file/text_test.rb:
     comments:
     reviewed_by: timgentry
@@ -459,16 +459,16 @@ file safety:
     safe_revision: aaa072cb627c662a1381da254d60b1207068fa33
   test/file/zip_test.rb:
     comments:
-    reviewed_by: timgentry
-    safe_revision: c88000b32401b5ae9ef7f5878a9b630506ab5a94
+    reviewed_by: ollietulloch
+    safe_revision: '0748ad1b17f9ef68be8e5e50fbf1ead83594254f'
   test/fixed_width/table_test.rb:
     comments:
     reviewed_by: ollie.tulloch
     safe_revision: dfc958d44b6c58355445fa395db08a62213ee709
   test/helpers/file/delimited_test.rb:
-    comments:
-    reviewed_by: josh.pencheon
-    safe_revision: 93ccee82fc2165d1ca2d9b03d146ae03e769ea96
+    comments: 'yes'
+    reviewed_by: ollietulloch
+    safe_revision: ff0306793230af5cf44a14c2bc355b1ceaa856d0
   test/helpers/file/excel_test.rb:
     comments:
     reviewed_by: joshpencheon
@@ -492,7 +492,7 @@ file safety:
   test/helpers/file/zip_test.rb:
     comments:
     reviewed_by: brian.shand
-    safe_revision: 6fd034c160d5edcbf6466ae442c5c7bf08eb0529
+    safe_revision: 910c10c712f4ad04fb30d1cac221f63cb161aeba
   test/mapper_test.rb:
     comments: exposes Mapper internals to test them
     reviewed_by: brian.shand
@@ -701,6 +701,10 @@ file safety:
     comments:
     reviewed_by: josh.pencheon
     safe_revision: a69d4a57ddcf13cdc13c27bd2eb91a395fa7ea36
+  test/resources/regex_column_names.zip:
+    comments:
+    reviewed_by: ollietulloch
+    safe_revision: 8eda45398121beba09c32f787f03b850f1def3bc
   test/resources/repeating_section_sample.xml:
     comments:
     reviewed_by: brian.shand
@@ -808,15 +812,15 @@ file safety:
   test/table_test.rb:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: f07c39ee0839d5af2b03c178526a7ed659c7ff9f
+    safe_revision: 8eda45398121beba09c32f787f03b850f1def3bc
   test/test_helper.rb:
     comments:
-    reviewed_by: brian.shand
-    safe_revision: 396a450173aee6d5802c7e8f13183f5fda8d73ce
+    reviewed_by: ollietulloch
+    safe_revision: b43df8f02d64b2ab33cb1569ab3569b0db8aa44f
   test/universal_importer_helper_test.rb:
     comments:
     reviewed_by: ollietulloch
-    safe_revision: 46069d392ab998fd66b37a8282f250e024fc42fc
+    safe_revision: 8eda45398121beba09c32f787f03b850f1def3bc
   test/vcf/table_test.rb:
     comments:
     reviewed_by: ollietulloch

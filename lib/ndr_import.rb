@@ -1,5 +1,5 @@
 require 'ndr_import/version'
-require 'ndr_import/csv_library'
+require 'ndr_import/csv_cell'
 require 'ndr_import/mapping_error'
 require 'ndr_import/missing_field_error'
 require 'ndr_import/mapper'

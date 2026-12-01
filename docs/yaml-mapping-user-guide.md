@@ -17,3 +17,4 @@ add_to_nav: true
 10. [Regular Expression Column Names](regexp-column-names.md)
 11. [Capturing Column Names in Mapped Data](capturing-column-names.md)
 12. [VCF file metadata](vcf-file-metadata.md)
+13. [Virtual Columns](virtual-columns.md)

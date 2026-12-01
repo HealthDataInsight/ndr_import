@@ -1,6 +1,27 @@
 ## [Unreleased]
+* no unreleased changes
 
-*no unreleased changes*
+## 11.8.0 / 2026-11-03
+### Added
+* Support Gzip/gz
+
+### Changed
+* Removed deprecated `CSVLibrary`
+* Minimum `rubyzip` version is now 2.4
+
+### Fixed
+* Drop support for Rails 7.1, 7.2
+* Fix bug in VCF metadata
+* Fix bug where table columns are mutated by a regexp column
+
+## 11.7.0 / 2026-09-24
+### Added
+* Added the ability to define a virtual :filename column
+
+## 11.6.0 / 2026-09-08
+### Fixed
+* `NdrImport::File::SevenZip` was extracting files one directory level too deep
+* Support rubyzip 3
 
 ## 11.5.0 / 2026-06-25
 ### Fixed

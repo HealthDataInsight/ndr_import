@@ -176,6 +176,101 @@ class UniversalImporterHelperTest < ActiveSupport::TestCase
     end
   end
 
+  test 'should map the filename' do
+    table_mappings = load_esourcemapping_yaml <<~YML
+      ---
+      - !ruby/object:NdrImport::Table
+          filename_pattern: /.xlsx\z/i
+          header_lines: 1
+          footer_lines: 0
+          klass: 'SomeTestClass'
+          columns:
+          - column: 1a
+            mappings:
+            - field: first
+          - column: :filename
+            mappings:
+            - field: filename
+              replace:
+              - ? !ruby/regexp /\\Asample.*\\z/
+                : 'ABC'
+          - column: 1b
+            mappings:
+            - field: second
+    YML
+    source_file = @permanent_test_files.join('sample_xls.xls')
+    @test_importer.stubs(:get_table_mapping).returns(table_mappings.first)
+    @test_importer.extract(source_file) do |table, rows|
+      mapped_rows = table.transform(rows)
+
+      assert_instance_of NdrImport::Table, table
+      assert_instance_of Enumerator, rows
+      expected_mapped_data = [{
+        'first' => '2A', 'filename' => 'ABC', 'second' => '2B',
+        rawtext: { '1a' => '2A', filename: 'sample_xls.xls', '1b' => '2B' }
+      }]
+
+      assert_equal expected_mapped_data, (mapped_rows.to_a.map { |_klass, fields| fields })
+    end
+  end
+
+  test 'should map the filename at its mapped column position for each table if present' do
+    xls_table = NdrImport::Table.new(filename_pattern: /\.xls\z/i,
+                                     header_lines: 1,
+                                     footer_lines: 0,
+                                     klass: 'SomeTestClass',
+                                     columns: [{ 'column' => :filename },
+                                               { 'column' => '1a' },
+                                               { 'column' => '1b' }])
+    csv_table = NdrImport::Table.new(filename_pattern: /\.csv\z/i,
+                                     header_lines: 1,
+                                     footer_lines: 0,
+                                     last_data_column: 'D',
+                                     format: 'delimited',
+                                     delimiter: '|',
+                                     klass: 'SomeTestClass',
+                                     columns: [{ 'column' => 'a' },
+                                               { 'column' => 'b' },
+                                               { 'column' => 'c' },
+                                               { 'column' => 'd' }])
+    xlsx_table = NdrImport::Table.new(filename_pattern: /\.xlsx\z/i,
+                                      header_lines: 1,
+                                      footer_lines: 0,
+                                      klass: 'SomeTestClass',
+                                      columns: [{ 'column' => '1a' },
+                                                { 'column' => '1b' },
+                                                { 'column' => :filename }])
+
+    @test_importer.stubs(:get_table_mapping).returns(xls_table)
+    @test_importer.extract(@permanent_test_files.join('sample_xls.xls')) do |table, rows|
+      mapped_rows = table.transform(rows)
+      expected_mapped_data = [{
+        rawtext: { filename: 'sample_xls.xls', '1a' => '2A', '1b' => '2B' }
+      }]
+
+      assert_equal(expected_mapped_data, mapped_rows.to_a.map { |_klass, fields| fields })
+    end
+
+    @test_importer.stubs(:get_table_mapping).returns(csv_table)
+    @test_importer.extract(@permanent_test_files.join('normal_pipe.csv')) do |table, rows|
+      mapped_rows = table.transform(rows)
+      expected_mapped_data = [{ rawtext: { 'a' => '1', 'b' => '1', 'c' => '1', 'd' => '1' } },
+                              { rawtext: { 'a' => '2', 'b' => '2', 'c' => '2', 'd' => '2' } }]
+
+      assert_equal(expected_mapped_data, mapped_rows.to_a.map { |_klass, fields| fields })
+    end
+
+    @test_importer.stubs(:get_table_mapping).returns(xlsx_table)
+    @test_importer.extract(@permanent_test_files.join('sample_xlsx.xlsx')) do |table, rows|
+      mapped_rows = table.transform(rows)
+      expected_mapped_data = [{
+        rawtext: { '1a' => '2A', '1b' => '2B', filename: 'sample_xlsx.xlsx' }
+      }]
+
+      assert_equal(expected_mapped_data, mapped_rows.to_a.map { |_klass, fields| fields })
+    end
+  end
+
   test 'should only extract up to a specified last_data_column from JSON Lines files' do
     table_mappings = [
       NdrImport::Table.new(filename_pattern: /array/i,
@@ -220,6 +315,32 @@ class UniversalImporterHelperTest < ActiveSupport::TestCase
     table_enums = @test_importer.table_enumerators(source_file)
     assert table_enums.one?
     assert_equal 4, table_enums.first.last.count
+  end
+
+  test 'mutated columns get reset' do
+    table_mappings = [
+      NdrImport::Table.new(filename_pattern: /\.csv\z/i,
+                           canonical_name: 'a_table',
+                           header_lines: 1,
+                           footer_lines: 0,
+                           klass: 'SomeTestClass',
+                           columns: [{ 'column' => 'one' },
+                                     { 'column' => 'two' },
+                                     { 'column' => /\A[AB]\d{3}\z/i }])
+    ]
+    source_file = @permanent_test_files.join('regex_column_names.zip')
+    @test_importer.stubs(:get_table_mapping).returns(table_mappings.first)
+    mapped_rows = []
+    @test_importer.extract(source_file) { |table, rows| mapped_rows << table.transform(rows).to_a }
+
+    expected_mapped_data = [
+      [['SomeTestClass', { rawtext: { 'one' => '2', 'two' => '2', 'b456' => '2' } }, 1]],
+      [['SomeTestClass', { rawtext: { 'one' => '1', 'two' => '1', 'a123' => '1' } }, 1]]
+    ]
+
+    assert_equal expected_mapped_data, mapped_rows
+    column = YAML.safe_load(table_mappings.first.to_yaml, permitted_classes: [NdrImport::Table, Regexp]).columns.last
+    assert_kind_of Regexp, column['column']
   end
 
   test 'get_notifier' do

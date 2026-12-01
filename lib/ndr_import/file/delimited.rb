@@ -1,5 +1,5 @@
 require 'ndr_support/safe_file'
-require 'ndr_import/csv_library'
+require 'ndr_import/csv_cell'
 require 'ndr_import/helpers/file/delimited'
 require_relative 'registry'
 
